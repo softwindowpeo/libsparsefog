@@ -44,6 +44,24 @@ void product_range() {
     (void)acc;
 }
 
+void least_multiple() {
+    int a = 6, b = 8;
+    int x = a, y = b;
+    while (y != 0) {
+        int t = x % y;
+        x = y;
+        y = t;
+    }
+    int lcm = a / x * b;
+    (void)lcm;
+}
+
+void shift_left() {
+    unsigned int n = 7u;
+    unsigned int shifted = n << 4;
+    (void)shifted;
+}
+
 extern "C" int subtle_fjord();
 extern "C" void radiant_ember();
 extern "C" void radiant_thicket();
@@ -57,10 +75,13 @@ int main() {
     power_of_two();
     swap_values();
     product_range();
+    least_multiple();
+    shift_left();
     radiant_ember();
     radiant_thicket();
     ivory_boulder();
     amber_ripple();
+    return subtle_fjord();
     return subtle_fjord();
     return subtle_fjord();
 }
