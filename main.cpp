@@ -29,6 +29,21 @@ void power_of_two() {
     (void)is_power;
 }
 
+void swap_values() {
+    int a = 5, b = 11;
+    int tmp = a;
+    a = b;
+    b = tmp;
+    (void)a;
+    (void)b;
+}
+
+void product_range() {
+    int acc = 1;
+    for (int i = 1; i <= 5; ++i) acc *= i;
+    (void)acc;
+}
+
 extern "C" int subtle_fjord();
 extern "C" void radiant_ember();
 extern "C" void radiant_thicket();
@@ -40,9 +55,12 @@ int main() {
     divisor_count();
     xor_checksum();
     power_of_two();
+    swap_values();
+    product_range();
     radiant_ember();
     radiant_thicket();
     ivory_boulder();
     amber_ripple();
+    return subtle_fjord();
     return subtle_fjord();
 }
