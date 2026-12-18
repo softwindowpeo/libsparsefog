@@ -62,6 +62,18 @@ void shift_left() {
     (void)shifted;
 }
 
+void double_value() {
+    int x = 21;
+    int doubled = x * 2;
+    (void)doubled;
+}
+
+void half_value() {
+    int x = 85;
+    int half = x / 2;
+    (void)half;
+}
+
 extern "C" int subtle_fjord();
 extern "C" void radiant_ember();
 extern "C" void radiant_thicket();
@@ -77,10 +89,13 @@ int main() {
     product_range();
     least_multiple();
     shift_left();
+    double_value();
+    half_value();
     radiant_ember();
     radiant_thicket();
     ivory_boulder();
     amber_ripple();
+    return subtle_fjord();
     return subtle_fjord();
     return subtle_fjord();
     return subtle_fjord();
