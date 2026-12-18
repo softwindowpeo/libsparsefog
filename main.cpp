@@ -44,18 +44,6 @@ void product_range() {
     (void)acc;
 }
 
-void least_multiple() {
-    int a = 6, b = 8;
-    int x = a, y = b;
-    while (y != 0) {
-        int t = x % y;
-        x = y;
-        y = t;
-    }
-    int lcm = a / x * b;
-    (void)lcm;
-}
-
 void shift_left() {
     unsigned int n = 7u;
     unsigned int shifted = n << 4;
@@ -66,12 +54,6 @@ void double_value() {
     int x = 21;
     int doubled = x * 2;
     (void)doubled;
-}
-
-void half_value() {
-    int x = 85;
-    int half = x / 2;
-    (void)half;
 }
 
 void midpoint_value() {
@@ -111,10 +93,8 @@ int main() {
     power_of_two();
     swap_values();
     product_range();
-    least_multiple();
     shift_left();
     double_value();
-    half_value();
     midpoint_value();
     shift_right();
     small_factorial();
@@ -123,6 +103,7 @@ int main() {
     radiant_thicket();
     ivory_boulder();
     amber_ripple();
+    return subtle_fjord();
     return subtle_fjord();
     return subtle_fjord();
     return subtle_fjord();
