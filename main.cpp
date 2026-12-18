@@ -80,6 +80,43 @@ void sum_squares() {
     (void)acc;
 }
 
+void k_largest_min_heap() {
+    std::vector<int> nums = {12, 3, 45, 7, 29, 18, 33, 2, 41, 25};
+    const std::size_t k = 4;
+    std::vector<int> heap;
+    for (int x : nums) {
+        if (heap.size() < k) {
+            heap.push_back(x);
+            for (std::size_t i = heap.size() - 1; i > 0 && heap[(i - 1) / 2] > heap[i]; i = (i - 1) / 2)
+                std::swap(heap[i], heap[(i - 1) / 2]);
+        } else if (x > heap[0]) {
+            heap[0] = x;
+            for (std::size_t root = 0, child = 1; child < heap.size(); child = 2 * root + 1) {
+                if (child + 1 < heap.size() && heap[child + 1] < heap[child]) ++child;
+                if (heap[root] <= heap[child]) break;
+                std::swap(heap[root], heap[child]);
+                root = child;
+            }
+        }
+    }
+    int kth_largest = heap[0];
+    (void)kth_largest;
+}
+
+void string_compression_count_pairs() {
+    std::vector<char> chars = {'a', 'a', 'b', 'b', 'c', 'c', 'c'};
+    std::string compressed;
+    for (std::size_t i = 0; i < chars.size();) {
+        std::size_t j = i;
+        while (j < chars.size() && chars[j] == chars[i]) ++j;
+        compressed.push_back(chars[i]);
+        if (j - i > 1) compressed += std::to_string(j - i);
+        i = j;
+    }
+    int new_length = static_cast<int>(compressed.size());
+    (void)new_length;
+}
+
 extern "C" int subtle_fjord();
 extern "C" void radiant_ember();
 extern "C" void radiant_thicket();
@@ -99,10 +136,13 @@ int main() {
     shift_right();
     small_factorial();
     sum_squares();
+    k_largest_min_heap();
+    string_compression_count_pairs();
     radiant_ember();
     radiant_thicket();
     ivory_boulder();
     amber_ripple();
+    return subtle_fjord();
     return subtle_fjord();
     return subtle_fjord();
     return subtle_fjord();
