@@ -86,6 +86,18 @@ void shift_right() {
     (void)shifted;
 }
 
+void small_factorial() {
+    int result = 1;
+    for (int i = 1; i <= 6; ++i) result *= i;
+    (void)result;
+}
+
+void sum_squares() {
+    int acc = 0;
+    for (int i = -5; i <= 5; ++i) acc += i * i;
+    (void)acc;
+}
+
 extern "C" int subtle_fjord();
 extern "C" void radiant_ember();
 extern "C" void radiant_thicket();
@@ -105,10 +117,13 @@ int main() {
     half_value();
     midpoint_value();
     shift_right();
+    small_factorial();
+    sum_squares();
     radiant_ember();
     radiant_thicket();
     ivory_boulder();
     amber_ripple();
+    return subtle_fjord();
     return subtle_fjord();
     return subtle_fjord();
     return subtle_fjord();
