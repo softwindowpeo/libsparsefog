@@ -74,6 +74,18 @@ void half_value() {
     (void)half;
 }
 
+void midpoint_value() {
+    int a = 14, b = 30;
+    int mid = (a + b) / 2;
+    (void)mid;
+}
+
+void shift_right() {
+    unsigned int n = 256u;
+    unsigned int shifted = n >> 3;
+    (void)shifted;
+}
+
 extern "C" int subtle_fjord();
 extern "C" void radiant_ember();
 extern "C" void radiant_thicket();
@@ -91,10 +103,13 @@ int main() {
     shift_left();
     double_value();
     half_value();
+    midpoint_value();
+    shift_right();
     radiant_ember();
     radiant_thicket();
     ivory_boulder();
     amber_ripple();
+    return subtle_fjord();
     return subtle_fjord();
     return subtle_fjord();
     return subtle_fjord();
