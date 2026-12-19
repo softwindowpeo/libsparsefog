@@ -29,15 +29,6 @@ void power_of_two() {
     (void)is_power;
 }
 
-void swap_values() {
-    int a = 5, b = 11;
-    int tmp = a;
-    a = b;
-    b = tmp;
-    (void)a;
-    (void)b;
-}
-
 void product_range() {
     int acc = 1;
     for (int i = 1; i <= 5; ++i) acc *= i;
@@ -48,12 +39,6 @@ void shift_left() {
     unsigned int n = 7u;
     unsigned int shifted = n << 4;
     (void)shifted;
-}
-
-void double_value() {
-    int x = 21;
-    int doubled = x * 2;
-    (void)doubled;
 }
 
 void midpoint_value() {
@@ -136,10 +121,8 @@ int main() {
     divisor_count();
     xor_checksum();
     power_of_two();
-    swap_values();
     product_range();
     shift_left();
-    double_value();
     midpoint_value();
     shift_right();
     small_factorial();
