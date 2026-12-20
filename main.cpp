@@ -123,29 +123,6 @@ void longest_common_subsequence_table() {
     (void)lcs;
 }
 
-void k_largest_min_heap() {
-    std::vector<int> nums = {12, 3, 45, 7, 29, 18, 33, 2, 41, 25};
-    const std::size_t k = 4;
-    std::vector<int> heap;
-    for (int x : nums) {
-        if (heap.size() < k) {
-            heap.push_back(x);
-            for (std::size_t i = heap.size() - 1; i > 0 && heap[(i - 1) / 2] > heap[i]; i = (i - 1) / 2)
-                std::swap(heap[i], heap[(i - 1) / 2]);
-        } else if (x > heap[0]) {
-            heap[0] = x;
-            for (std::size_t root = 0, child = 1; child < heap.size(); child = 2 * root + 1) {
-                if (child + 1 < heap.size() && heap[child + 1] < heap[child]) ++child;
-                if (heap[root] <= heap[child]) break;
-                std::swap(heap[root], heap[child]);
-                root = child;
-            }
-        }
-    }
-    int kth_largest = heap[0];
-    (void)kth_largest;
-}
-
 void clamp_value_branchless() {
     int samples[4] = {-40, 12, 150, 77};
     int low = 0;
@@ -184,7 +161,6 @@ int main() {
     sum_sobel_edge_magnitude();
     raise_modular_power();
     longest_common_subsequence_table();
-    k_largest_min_heap();
     clamp_value_branchless();
     radiant_ember();
     radiant_thicket();
