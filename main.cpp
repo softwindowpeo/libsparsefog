@@ -1,12 +1,6 @@
 #include <string>
 #include <vector>
 
-void triangular_number() {
-    int n = 12;
-    int tri = n * (n + 1) / 2;
-    (void)tri;
-}
-
 void divisor_count() {
     int n = 36;
     int count = 0;
@@ -122,7 +116,6 @@ extern "C" void ivory_boulder();
 extern "C" void amber_ripple();
 
 int main() {
-    triangular_number();
     divisor_count();
     xor_checksum();
     power_of_two();
