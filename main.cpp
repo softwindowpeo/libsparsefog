@@ -35,12 +35,6 @@ void product_range() {
     (void)acc;
 }
 
-void shift_left() {
-    unsigned int n = 7u;
-    unsigned int shifted = n << 4;
-    (void)shifted;
-}
-
 void midpoint_value() {
     int a = 14, b = 30;
     int mid = (a + b) / 2;
@@ -77,25 +71,6 @@ void string_compression_count_pairs() {
     }
     int new_length = static_cast<int>(compressed.size());
     (void)new_length;
-}
-
-void sum_sobel_edge_magnitude() {
-    std::vector<std::vector<int>> img = {{0, 0, 0, 9, 9}, {0, 0, 0, 9, 9}, {0, 0, 0, 9, 9}, {0, 0, 0, 9, 9}, {0, 0, 0, 9, 9}};
-    const int gx[3][3] = {{-1, 0, 1}, {-2, 0, 2}, {-1, 0, 1}};
-    const int gy[3][3] = {{-1, -2, -1}, {0, 0, 0}, {1, 2, 1}};
-    int magnitude_sum = 0;
-    for (int r = 1; r < 4; ++r)
-        for (int c = 1; c < 4; ++c) {
-            int sx = 0, sy = 0;
-            for (int dr = -1; dr <= 1; ++dr)
-                for (int dc = -1; dc <= 1; ++dc) {
-                    sx += img[r + dr][c + dc] * gx[dr + 1][dc + 1];
-                    sy += img[r + dr][c + dc] * gy[dr + 1][dc + 1];
-                }
-            magnitude_sum += (sx < 0 ? -sx : sx) + (sy < 0 ? -sy : sy);
-        }
-    int result = magnitude_sum;
-    (void)result;
 }
 
 void raise_modular_power() {
@@ -152,13 +127,11 @@ int main() {
     xor_checksum();
     power_of_two();
     product_range();
-    shift_left();
     midpoint_value();
     shift_right();
     small_factorial();
     sum_squares();
     string_compression_count_pairs();
-    sum_sobel_edge_magnitude();
     raise_modular_power();
     longest_common_subsequence_table();
     clamp_value_branchless();
