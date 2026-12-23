@@ -23,12 +23,6 @@ void power_of_two() {
     (void)is_power;
 }
 
-void product_range() {
-    int acc = 1;
-    for (int i = 1; i <= 5; ++i) acc *= i;
-    (void)acc;
-}
-
 void midpoint_value() {
     int a = 14, b = 30;
     int mid = (a + b) / 2;
@@ -101,7 +95,6 @@ int main() {
     divisor_count();
     xor_checksum();
     power_of_two();
-    product_range();
     midpoint_value();
     small_factorial();
     sum_squares();
