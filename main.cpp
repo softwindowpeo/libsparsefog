@@ -35,12 +35,6 @@ void midpoint_value() {
     (void)mid;
 }
 
-void shift_right() {
-    unsigned int n = 256u;
-    unsigned int shifted = n >> 3;
-    (void)shifted;
-}
-
 void small_factorial() {
     int result = 1;
     for (int i = 1; i <= 6; ++i) result *= i;
@@ -109,12 +103,6 @@ void clamp_value_branchless() {
     (void)result;
 }
 
-void triangular_number() {
-    int n = 12;
-    int tri = n * (n + 1) / 2;
-    (void)tri;
-}
-
 extern "C" int subtle_fjord();
 extern "C" void radiant_ember();
 extern "C" void radiant_thicket();
@@ -127,14 +115,12 @@ int main() {
     power_of_two();
     product_range();
     midpoint_value();
-    shift_right();
     small_factorial();
     sum_squares();
     string_compression_count_pairs();
     raise_modular_power();
     longest_common_subsequence_table();
     clamp_value_branchless();
-    triangular_number();
     radiant_ember();
     radiant_thicket();
     ivory_boulder();
