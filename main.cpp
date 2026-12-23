@@ -61,18 +61,6 @@ void string_compression_count_pairs() {
     (void)new_length;
 }
 
-void raise_modular_power() {
-    long long base = 3, exponent = 200, modulus = 1000003;
-    long long result = 1 % modulus;
-    base %= modulus;
-    while (exponent > 0) {
-        if (exponent & 1) result = result * base % modulus;
-        base = base * base % modulus;
-        exponent >>= 1;
-    }
-    (void)result;
-}
-
 void longest_common_subsequence_table() {
     std::string x = "AGGTAB", y = "GXTXAYB";
     std::vector<std::vector<int>> table(x.size() + 1, std::vector<int>(y.size() + 1, 0));
@@ -118,7 +106,6 @@ int main() {
     small_factorial();
     sum_squares();
     string_compression_count_pairs();
-    raise_modular_power();
     longest_common_subsequence_table();
     clamp_value_branchless();
     radiant_ember();
