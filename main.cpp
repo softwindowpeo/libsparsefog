@@ -127,6 +127,24 @@ void sum_sobel_edge_magnitude() {
     (void)result;
 }
 
+void raise_modular_power() {
+    long long base = 3, exponent = 200, modulus = 1000003;
+    long long result = 1 % modulus;
+    base %= modulus;
+    while (exponent > 0) {
+        if (exponent & 1) result = result * base % modulus;
+        base = base * base % modulus;
+        exponent >>= 1;
+    }
+    (void)result;
+}
+
+void triangular_number() {
+    int n = 12;
+    int tri = n * (n + 1) / 2;
+    (void)tri;
+}
+
 extern "C" int subtle_fjord();
 extern "C" void radiant_ember();
 extern "C" void radiant_thicket();
@@ -145,6 +163,8 @@ int main() {
     clamp_value_branchless();
     k_largest_min_heap();
     sum_sobel_edge_magnitude();
+    raise_modular_power();
+    triangular_number();
     radiant_ember();
     radiant_thicket();
     ivory_boulder();
