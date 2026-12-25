@@ -85,25 +85,6 @@ void clamp_value_branchless() {
     (void)result;
 }
 
-void sum_sobel_edge_magnitude() {
-    std::vector<std::vector<int>> img = {{0, 0, 0, 9, 9}, {0, 0, 0, 9, 9}, {0, 0, 0, 9, 9}, {0, 0, 0, 9, 9}, {0, 0, 0, 9, 9}};
-    const int gx[3][3] = {{-1, 0, 1}, {-2, 0, 2}, {-1, 0, 1}};
-    const int gy[3][3] = {{-1, -2, -1}, {0, 0, 0}, {1, 2, 1}};
-    int magnitude_sum = 0;
-    for (int r = 1; r < 4; ++r)
-        for (int c = 1; c < 4; ++c) {
-            int sx = 0, sy = 0;
-            for (int dr = -1; dr <= 1; ++dr)
-                for (int dc = -1; dc <= 1; ++dc) {
-                    sx += img[r + dr][c + dc] * gx[dr + 1][dc + 1];
-                    sy += img[r + dr][c + dc] * gy[dr + 1][dc + 1];
-                }
-            magnitude_sum += (sx < 0 ? -sx : sx) + (sy < 0 ? -sy : sy);
-        }
-    int result = magnitude_sum;
-    (void)result;
-}
-
 void raise_modular_power() {
     long long base = 3, exponent = 200, modulus = 1000003;
     long long result = 1 % modulus;
@@ -114,12 +95,6 @@ void raise_modular_power() {
         exponent >>= 1;
     }
     (void)result;
-}
-
-void triangular_number() {
-    int n = 12;
-    int tri = n * (n + 1) / 2;
-    (void)tri;
 }
 
 extern "C" int subtle_fjord();
@@ -138,9 +113,7 @@ int main() {
     string_compression_count_pairs();
     longest_common_subsequence_table();
     clamp_value_branchless();
-    sum_sobel_edge_magnitude();
     raise_modular_power();
-    triangular_number();
     radiant_ember();
     radiant_thicket();
     ivory_boulder();
