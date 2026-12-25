@@ -85,18 +85,6 @@ void clamp_value_branchless() {
     (void)result;
 }
 
-void raise_modular_power() {
-    long long base = 3, exponent = 200, modulus = 1000003;
-    long long result = 1 % modulus;
-    base %= modulus;
-    while (exponent > 0) {
-        if (exponent & 1) result = result * base % modulus;
-        base = base * base % modulus;
-        exponent >>= 1;
-    }
-    (void)result;
-}
-
 extern "C" int subtle_fjord();
 extern "C" void radiant_ember();
 extern "C" void radiant_thicket();
@@ -113,7 +101,6 @@ int main() {
     string_compression_count_pairs();
     longest_common_subsequence_table();
     clamp_value_branchless();
-    raise_modular_power();
     radiant_ember();
     radiant_thicket();
     ivory_boulder();
